@@ -1,11 +1,15 @@
 import {
   ArrowUpRight,
   CalendarClock,
+  Calculator,
+  ChartLine,
   Check,
   FileSpreadsheet,
   Printer,
+  ScanSearch,
   ShoppingBag,
   Timer,
+  TrendingUp,
 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
@@ -145,6 +149,100 @@ function ClickCollectPreview() {
   );
 }
 
+/* ---------- Visuel projet 3 : aperçu du tableau de bord ventes ---------- */
+const months = ["Juil", "Août", "Sept", "Oct", "Nov", "Déc", "Jan", "Fév", "Mars"];
+const history = [42, 45, 41, 48, 51, 54]; // CA mensuel en k€
+const forecast = [56.5, 58.5, 61]; // projection sur 3 mois
+const spread = [2.5, 4.5, 6.5]; // demi-largeur de l'intervalle de confiance
+
+function ForecastPreview() {
+  const W = 300;
+  const H = 110;
+  const x = (i: number) => 12 + (i * (W - 24)) / (months.length - 1);
+  const y = (v: number) => H - 8 - ((v - 30) / 40) * (H - 16);
+  const pts = (vals: number[], offset = 0) =>
+    vals.map((v, i) => `${x(i + offset)},${y(v)}`).join(" ");
+
+  const last = history.length - 1;
+  const forecastLine = pts([history[last], ...forecast], last);
+  const bandUpper = [history[last], ...forecast.map((v, i) => v + spread[i])];
+  const bandLower = [history[last], ...forecast.map((v, i) => v - spread[i])];
+  const band = [
+    ...bandUpper.map((v, i) => `${x(i + last)},${y(v)}`),
+    ...bandLower.map((v, i) => `${x(i + last)},${y(v)}`).reverse(),
+  ].join(" ");
+
+  const kpis = [
+    { label: "Chiffre d'affaires", value: "281 k€" },
+    { label: "Marge brute", value: "38,4 %" },
+    { label: "Panier moyen", value: "47,20 €" },
+  ];
+
+  return (
+    <div className="rounded-xl border border-line bg-surface p-4 shadow-sm">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-ink">ventes_2025.xlsx</p>
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+          <Check size={12} /> 142 anomalies corrigées
+        </span>
+      </div>
+
+      <dl className="mt-3 grid grid-cols-3 gap-2">
+        {kpis.map((k) => (
+          <div key={k.label} className="rounded-lg border border-line bg-background px-2 py-2">
+            <dt className="truncate text-[10px] text-muted">{k.label}</dt>
+            <dd className="mt-0.5 font-mono text-xs font-semibold text-ink sm:text-sm">
+              {k.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-3 rounded-lg border border-line p-2">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="h-auto w-full text-accent"
+          role="img"
+          aria-label="Chiffre d'affaires mensuel et projection sur trois mois avec intervalle de confiance"
+        >
+          {[40, 50, 60].map((v) => (
+            <line key={v} x1={0} x2={W} y1={y(v)} y2={y(v)} className="stroke-slate-200" strokeWidth={1} />
+          ))}
+          <polygon points={band} className="fill-blue-100" />
+          <polyline
+            points={pts(history)}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          <polyline
+            points={forecastLine}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeDasharray="4 4"
+            strokeLinecap="round"
+          />
+          {history.map((v, i) => (
+            <circle key={i} cx={x(i)} cy={y(v)} r={2.5} fill="currentColor" />
+          ))}
+        </svg>
+        <div className="mt-1 flex justify-between px-1 text-[9px] text-slate-400">
+          {months.map((m) => (
+            <span key={m}>{m}</span>
+          ))}
+        </div>
+      </div>
+
+      <p className="mt-2 text-[10px] text-slate-400">
+        Trait plein : réel · Pointillés : prévision · Zone bleue : intervalle de confiance
+      </p>
+    </div>
+  );
+}
+
 export default function Projects() {
   return (
     <section id="projets" className="scroll-mt-20 py-16 sm:py-24">
@@ -152,7 +250,7 @@ export default function Projects() {
         <SectionHeading
           eyebrow="Mes réalisations"
           title="Des outils concrets, pensés pour le terrain"
-          intro="Deux projets qui illustrent ma manière de travailler : partir d'un problème réel, livrer un outil simple qui fait gagner du temps."
+          intro="Trois projets qui illustrent ma manière de travailler : partir d'un problème réel, livrer un outil simple qui fait gagner du temps."
         />
 
         <div className="mt-12 space-y-8">
@@ -291,6 +389,85 @@ export default function Projects() {
                   <ArrowUpRight size={16} />
                   <span className="sr-only">(s&apos;ouvre dans un nouvel onglet)</span>
                 </a>
+              </div>
+            </div>
+          </article>
+
+          {/* Projet 3 */}
+          <article className="grid gap-8 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-12">
+            <div className="flex flex-col">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                  <ChartLine size={20} />
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-muted">
+                  Python · Data analytics &amp; prévisions
+                </span>
+              </div>
+              <h3 className="mt-4 text-xl font-bold tracking-tight text-ink sm:text-2xl">
+                DataClean &amp; Forecast — Nettoyage automatique &amp; prévisions
+                financières
+              </h3>
+
+              <dl className="mt-5 space-y-4 text-sm leading-relaxed sm:text-base">
+                <div>
+                  <dt className="font-semibold text-ink">Problème résolu</dt>
+                  <dd className="mt-1 text-muted">
+                    Élimine les heures passées par les PME à nettoyer manuellement
+                    des exports de ventes bruts (CSV/Excel) remplis d&apos;erreurs de
+                    saisie, de doublons et de formats incohérents avant de pouvoir
+                    analyser leur rentabilité.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">Fonctionnement</dt>
+                  <dd className="mt-2">
+                    <ol className="space-y-2 text-muted">
+                      <li className="flex gap-2">
+                        <ScanSearch size={18} className="mt-0.5 shrink-0 text-accent" />
+                        Importation d&apos;un fichier brut (CSV ou Excel) et détection
+                        automatique des anomalies (doublons, devises mal formatées,
+                        dates incohérentes, valeurs aberrantes) avec export d&apos;un
+                        fichier propre.
+                      </li>
+                      <li className="flex gap-2">
+                        <Calculator size={18} className="mt-0.5 shrink-0 text-accent" />
+                        Calcul instantané des indicateurs clés (chiffre d&apos;affaires,
+                        marge brute, panier moyen) et génération de graphiques
+                        interactifs.
+                      </li>
+                      <li className="flex gap-2">
+                        <TrendingUp size={18} className="mt-0.5 shrink-0 text-accent" />
+                        Projection mathématique du chiffre d&apos;affaires sur les 3
+                        prochains mois par régression linéaire avec intervalle de
+                        confiance.
+                      </li>
+                    </ol>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-6">
+                <TechList items={["Python", "Pandas", "Scikit-Learn", "Plotly", "Streamlit"]} />
+              </div>
+
+              <div className="mt-auto pt-8">
+                <a
+                  href="https://analyseventes-kdbceddsgyekbf3cy8jzzc.streamlit.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover sm:w-auto"
+                >
+                  Tester la démonstration
+                  <ArrowUpRight size={16} />
+                  <span className="sr-only">(s&apos;ouvre dans un nouvel onglet)</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-center rounded-xl bg-background p-4 sm:p-6">
+              <div className="w-full">
+                <ForecastPreview />
               </div>
             </div>
           </article>
