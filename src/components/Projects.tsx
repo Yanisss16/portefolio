@@ -3,7 +3,6 @@ import {
   CalendarClock,
   Check,
   FileSpreadsheet,
-  Info,
   Printer,
   ShoppingBag,
   Timer,
@@ -208,19 +207,17 @@ export default function Projects() {
                 <TechList items={["Python", "Google OR-Tools", "Streamlit", "Pandas / Excel"]} />
               </div>
 
-              <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row sm:items-center">
+              <div className="mt-auto pt-8">
                 <a
-                  href="#contact"
-                  title="Démo interactive disponible sur demande"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                  href="https://optimisateur-planning-jpfk6llkj5wmd42lmmyupn.streamlit.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover sm:w-auto"
                 >
-                  Voir la démonstration
+                  Tester la démonstration
                   <ArrowUpRight size={16} />
+                  <span className="sr-only">(s&apos;ouvre dans un nouvel onglet)</span>
                 </a>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted">
-                  <Info size={14} className="text-accent" />
-                  Démo interactive disponible sur demande
-                </span>
               </div>
             </div>
 
