@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 const links = [
   { href: "#projets", label: "Projets" },
   { href: "#services", label: "Services" },
+  { href: "#methode", label: "Méthode" },
   { href: "#a-propos", label: "À propos" },
   { href: "#contact", label: "Contact" },
 ];
@@ -38,7 +39,7 @@ export default function Navbar() {
           Yanis Rkhaili
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-6 md:flex lg:gap-8">
           {links.map((l) => (
             <li key={l.href}>
               <a
