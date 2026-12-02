@@ -11,6 +11,7 @@ import {
   Timer,
   TrendingUp,
 } from "lucide-react";
+import DemoVideo from "./DemoVideo";
 import SectionHeading from "./SectionHeading";
 
 function TechList({ items }: { items: string[] }) {
@@ -396,7 +397,11 @@ export default function Projects() {
           {/* Projet 3 */}
           <article className="grid gap-8 rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-8 lg:grid-cols-2 lg:gap-12">
             <div className="flex flex-col">
-              <div className="flex items-center gap-3">
+              <DemoVideo
+                src="/demo-dataclean.mp4"
+                label="Démonstration de DataClean & Forecast : import d'un fichier de ventes, nettoyage automatique et prévisions"
+              />
+              <div className="mt-6 flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
                   <ChartLine size={20} />
                 </span>
